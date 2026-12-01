@@ -1,0 +1,114 @@
+{
+ "name": "v1",
+ "num_envs": 14,
+ "policy": {
+  "init_log_std": -2.5
+ },
+ "stages": [
+  {
+   "name": "hold",
+   "trained_as": "s1_hold95",
+   "from": null,
+   "gate": 0.0,
+   "max_runs": 1,
+   "total_steps": 30000000,
+   "eval": {
+    "every": 12,
+    "rounds": 4,
+    "plateau": 30,
+    "target": 0.95
+   },
+   "ppo": {
+    "rollout_steps": 128,
+    "epochs": 3,
+    "entropy_coef": 0.005,
+    "entropy_skip_dims": 6,
+    "lr": 0.0001,
+    "desired_kl": 0.02,
+    "actor_freeze_iters": 20
+   },
+   "env": {
+    "stage": "hold",
+    "hold_grip": "closed_v5_mj3",
+    "hold_joint_noise": 0.02,
+    "hold_push": 0.1,
+    "hold_wobble": 5,
+    "hold_shake": 10
+   }
+  },
+  {
+   "name": "openclose",
+   "trained_as": "s2_openclose_v2",
+   "from": "previous",
+   "gate": 0.0,
+   "max_runs": 1,
+   "total_steps": 30000000,
+   "eval": {
+    "every": 12,
+    "rounds": 2,
+    "plateau": 30,
+    "target": 0.9
+   },
+   "ppo": {
+    "rollout_steps": 128,
+    "epochs": 3,
+    "entropy_coef": 0.005,
+    "entropy_skip_dims": 6,
+    "lr": 0.0001,
+    "desired_kl": 0.02,
+    "actor_freeze_iters": 20
+   },
+   "env": {
+    "stage": "hold",
+    "hold_grip": "closed_v5_mj3_open68mm_g_makis240",
+    "hold_grip_closed": "closed_v5_mj3_sq35_makis240",
+    "hold_joint_noise": 0.02,
+    "hold_push": 0.02
+   }
+  },
+  {
+   "name": "pick",
+   "trained_as": "s3_pick",
+   "from": "previous",
+   "gate": 0.0,
+   "max_runs": 1,
+   "total_steps": 30000000,
+   "eval": {
+    "every": 12,
+    "rounds": 2,
+    "plateau": 30,
+    "target": 0.9
+   },
+   "ppo": {
+    "rollout_steps": 128,
+    "epochs": 3,
+    "entropy_coef": 0.005,
+    "entropy_skip_dims": 6,
+    "lr": 0.0001,
+    "desired_kl": 0.02,
+    "actor_freeze_iters": 20
+   },
+   "env": {
+    "stage": "pick",
+    "hold_residual": 0.1,
+    "ball_cube": true,
+    "ball_radius": 0.015,
+    "ball_mass": 0.005,
+    "ball_friction": 2.0,
+    "stick_friction": 2.0,
+    "pick_approach": 0.05,
+    "pick_place": true,
+    "steps_per_episode": 210,
+    "hold_joint_noise": 0.02,
+    "w_hold_squeeze": 0.5,
+    "w_hold_no_contact": 1.0,
+    "hold_force_min": 0.05,
+    "w_pick_squeeze": 1.0,
+    "w_pick_stick_lost": 1.0,
+    "w_pick_drop": 10.0,
+    "hold_grip": "closed_v5_mj3_open68mm_g_makis240",
+    "hold_grip_closed": "closed_v5_mj3_sq35_makis240"
+   }
+  }
+ ]
+}

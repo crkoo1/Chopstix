@@ -1,0 +1,144 @@
+{
+ "s3_pick15": {
+  "stage": "pick",
+  "best": 1.0,
+  "n_evals": 22,
+  "steps": 473088,
+  "hours": 0.91,
+  "from": "s3_pick",
+  "page_test": {
+   "s3_pick15": "29/32",
+   "s3_pick_hard": "21/32"
+  },
+  "outcomes": {
+   "s3_pick15": {
+    "success": 29,
+    "dropped": 2,
+    "not_placed": 1
+   },
+   "s3_pick_hard": {
+    "success": 21,
+    "knocked": 6,
+    "never": 3,
+    "dropped": 1,
+    "not_placed": 1
+   }
+  },
+  "status": "target",
+  "done": "early stop: eval success >= 0.9 on 3 consecutive evals"
+ },
+ "s3_pick_hard": {
+  "stage": "pick",
+  "best": 0.536,
+  "n_evals": 82,
+  "steps": 1763328,
+  "hours": 3.13,
+  "from": "s3_pick15",
+  "page_test": {
+   "s3_pick_hard": "21/32"
+  },
+  "outcomes": {
+   "s3_pick_hard": {
+    "success": 21,
+    "knocked": 8,
+    "never": 1,
+    "dropped": 1,
+    "not_placed": 1
+   }
+  },
+  "status": "plateau",
+  "done": "early stop: no eval improvement in 30 evals (best 0.536)"
+ },
+ "s3_pick25": {
+  "stage": "pick",
+  "best": 0.714,
+  "n_evals": 46,
+  "steps": 989184,
+  "hours": 1.23,
+  "from": "s3_pick15",
+  "page_test": {
+   "s3_pick25": "20/32",
+   "s3_pick25r": "17/32"
+  },
+  "outcomes": {
+   "s3_pick25": {
+    "success": 20,
+    "knocked": 3,
+    "never": 9
+   },
+   "s3_pick25r": {
+    "success": 17,
+    "knocked": 3,
+    "never": 8,
+    "dropped": 4
+   }
+  },
+  "status": "plateau",
+  "done": "early stop: no eval improvement in 30 evals (best 0.714)"
+ },
+ "s3_pick25r": {
+  "stage": "pick",
+  "best": 0.571,
+  "n_evals": 50,
+  "steps": 1075200,
+  "hours": 1.29,
+  "from": "s3_pick25",
+  "page_test": {
+   "s3_pick25r": "14/32"
+  },
+  "outcomes": {
+   "s3_pick25r": {
+    "success": 14,
+    "knocked": 5,
+    "never": 2,
+    "dropped": 10,
+    "not_placed": 1
+   }
+  },
+  "status": "plateau",
+  "done": "early stop: no eval improvement in 30 evals (best 0.571)"
+ },
+ "s3_pick25b": {
+  "stage": "pick",
+  "best": 0.875,
+  "n_evals": 149,
+  "steps": 3204096,
+  "hours": 4.6,
+  "from": "s3_pick25",
+  "page_test": {
+   "s3_pick25": "26/32"
+  },
+  "outcomes": {
+   "s3_pick25": {
+    "success": 26,
+    "knocked": 2,
+    "never": 1,
+    "dropped": 3
+   }
+  },
+  "status": "plateau",
+  "done": "early stop: no eval improvement in 60 evals (best 0.875)"
+ },
+ "s3_pick25s": {
+  "stage": "pick",
+  "best": 0.875,
+  "n_evals": 61,
+  "steps": 749568,
+  "hours": 1.57,
+  "from": "s3_pick25b",
+  "page_test": {
+   "s3_pick25s": "18/32"
+  },
+  "outcomes": {
+   "s3_pick25s": {
+    "success": 18,
+    "knocked": 2,
+    "never": 2,
+    "dropped": 7,
+    "not_placed": 3
+   }
+  },
+  "status": "plateau",
+  "done": "early stop: no eval improvement in 60 evals (best 0.875)"
+ }
+}

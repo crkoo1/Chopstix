@@ -33,7 +33,7 @@ ACTION_DIM = 6 + NUM_HAND_JOINTS
 OBS_FROM_SR = np.array([0, 1, 2, 3, 12, 13, 14, 15, 16, 4, 5, 6, 7, 8, 9, 10, 11, 17, 18, 19, 20, 21])
 # (finger, stick index) pairs of the tripod grip (chops.envs.chopsticks_env.HOLD_CONTACTS).
 HOLD_CONTACTS = [("th", 0), ("ff", 0), ("mf", 0), ("th", 1), ("rf", 1)]
-# Physics defaults for training (see the grip lab in README_MUJOCO.md): 5 ms steps (10 per 20 Hz control step), a
+# Physics defaults for training: 5 ms steps (10 per 20 Hz control step), a
 # no-slip pass (without it soft-contact creep walks the sticks out of the grip) and a 0.15 s lag on the finger targets
 # (without it exploration noise of ~0.01 rad per step shakes the lower stick loose within 10 s).
 ENV_SIM_DEFAULTS = {"timestep": 0.005, "noslip_iterations": 10, "actuator_timeconst": 0.15}
@@ -49,7 +49,7 @@ class ChopsticksEnvCfg:
 
     w_action: float = 0.01
     # Hold stage.
-    hold_grip: str = "closed_v5_mj4"  # name in chopstix/grips/ or a path (grip lab: README_MUJOCO.md)
+    hold_grip: str = "hg_1s125"  # name in chopstix/grips/ or a path to a grip .json
     hold_palm_pos: list[float] = field(default_factory=lambda: [0.0, 0.0, 0.3])
     # 3x3 palm rotation, row-major (9 numbers); empty = the grip's own. Lets the hold stages train in the pick pose.
     hold_palm_rot: list[float] = field(default_factory=list)

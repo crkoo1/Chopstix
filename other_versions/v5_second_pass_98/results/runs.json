@@ -1,0 +1,113 @@
+{
+ "s4v_hold": {
+  "stage": "hold",
+  "best": 1.0,
+  "n_evals": 3,
+  "steps": 258048,
+  "hours": 0.15,
+  "from": "s4u_hold",
+  "page_test": {
+   "s4u_hold": "32/32"
+  },
+  "outcomes": {
+   "s4u_hold": {
+    "success": 32
+   }
+  },
+  "status": "target",
+  "done": "early stop: eval success >= 0.98 on 3 consecutive evals"
+ },
+ "s4v_openclose": {
+  "stage": "openclose",
+  "best": 0.964,
+  "n_evals": 118,
+  "steps": 10149888,
+  "hours": 6.52,
+  "from": "s4u_openclose",
+  "page_test": {
+   "s4u_openclose": "30/32"
+  },
+  "outcomes": {
+   "s4u_openclose": {
+    "success": 30,
+    "shifted": 2
+   }
+  },
+  "status": "plateau",
+  "done": "early stop: no eval improvement in 100 evals (best 0.964)"
+ },
+ "s4v_openclose_2": {
+  "stage": "openclose",
+  "best": 0.946,
+  "n_evals": 101,
+  "steps": 8687616,
+  "hours": 5.69,
+  "from": "s4v_openclose",
+  "page_test": {
+   "s4u_openclose": "28/32"
+  },
+  "outcomes": {
+   "s4u_openclose": {
+    "success": 28,
+    "shifted": 4
+   }
+  },
+  "status": "plateau",
+  "done": "early stop: no eval improvement in 100 evals (best 0.938)"
+ },
+ "s4v_hold_2": {
+  "stage": "hold",
+  "best": 1.0,
+  "n_evals": 3,
+  "steps": 258048,
+  "hours": 0.15,
+  "from": "s4v_hold",
+  "page_test": {
+   "s4u_hold": "32/32"
+  },
+  "outcomes": {
+   "s4u_hold": {
+    "success": 32
+   }
+  },
+  "status": "target",
+  "done": "early stop: eval success >= 0.98 on 3 consecutive evals"
+ },
+ "s4v_openclose_3": {
+  "stage": "openclose",
+  "best": 0.991,
+  "n_evals": 111,
+  "steps": 9547776,
+  "hours": 5.95,
+  "from": "s4v_hold_2",
+  "page_test": {
+   "s4u_openclose": "31/32"
+  },
+  "outcomes": {
+   "s4u_openclose": {
+    "success": 31,
+    "shifted": 1
+   }
+  },
+  "status": "target",
+  "done": "early stop: eval success >= 0.98 on 3 consecutive evals"
+ },
+ "s4v_pick": {
+  "stage": "pick",
+  "best": 0.946,
+  "n_evals": 17,
+  "steps": 1548288,
+  "hours": 1.39,
+  "from": "s4u_pick",
+  "page_test": {
+   "s4u_pick": "32/32"
+  },
+  "outcomes": {
+   "s4u_pick": {
+    "success": 32
+   }
+  },
+  "status": "stopped",
+  "done": null
+ }
+}

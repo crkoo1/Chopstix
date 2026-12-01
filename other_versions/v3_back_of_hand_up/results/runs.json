@@ -1,0 +1,21 @@
+{
+ "s4_human": {
+  "stage": "pick",
+  "best": 0.0,
+  "n_evals": 61,
+  "steps": 1311744,
+  "hours": 1.39,
+  "from": null,
+  "page_test": {
+   "s4_human": "0/32"
+  },
+  "outcomes": {
+   "s4_human": {
+    "knocked": 6,
+    "never": 26
+   }
+  },
+  "status": "plateau",
+  "done": "early stop: no eval improvement in 60 evals (best 0.000)"
+ }
+}

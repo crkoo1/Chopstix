@@ -1,0 +1,86 @@
+{
+ "name": "v6",
+ "num_envs": 14,
+ "policy": {
+  "init_log_std": -2.5
+ },
+ "stages": [
+  {
+   "name": "pick",
+   "trained_as": "s4r_pick_2",
+   "from": "best_version/models/pick.pt",
+   "gate": 0.9,
+   "max_runs": 4,
+   "total_steps": 60000000,
+   "eval": {
+    "every": 12,
+    "rounds": 8,
+    "plateau": 100,
+    "target": 0.95
+   },
+   "ppo": {
+    "rollout_steps": 512,
+    "epochs": 2,
+    "entropy_skip_dims": 6,
+    "lr": 2e-05,
+    "desired_kl": 0.02,
+    "lr_min": 5e-06,
+    "lr_max": 0.0001,
+    "actor_freeze_iters": 20
+   },
+   "env": {
+    "stage": "pick",
+    "hold_residual": 0.2,
+    "ball_cube": true,
+    "ball_radius": 0.0125,
+    "ball_mass": 0.005,
+    "ball_friction": 2.0,
+    "stick_friction": 2.0,
+    "pick_approach": 0.05,
+    "pick_place": true,
+    "steps_per_episode": 210,
+    "hold_joint_noise": 0.04,
+    "w_hold_squeeze": 0.5,
+    "w_hold_no_contact": 1.0,
+    "hold_force_min": 0.05,
+    "w_pick_squeeze": 1.0,
+    "w_pick_stick_lost": 1.0,
+    "w_pick_drop": 10.0,
+    "hold_grip": "hg_1s125_open",
+    "hold_grip_closed": "hg_1s125",
+    "pick_stick_pitch": 20,
+    "pick_hand_flip": true,
+    "pick_level_open": true,
+    "sim": {
+     "solref": [
+      0.0125,
+      1.0
+     ]
+    },
+    "pick_push": 0.05,
+    "pick_object_push": 0.1,
+    "pick_object_noise": 0.02,
+    "pick_object_yaw_noise": 0.4,
+    "domain_rand": {
+     "stick_friction": [
+      0.6,
+      1.4
+     ],
+     "object_friction": [
+      0.6,
+      1.4
+     ],
+     "object_mass": [
+      0.5,
+      2.0
+     ],
+     "object_size": [
+      0.88,
+      1.12
+     ]
+    },
+    "pick_restart_prob": 0.2
+   }
+  }
+ ]
+}

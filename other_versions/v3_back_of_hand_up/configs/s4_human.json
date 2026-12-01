@@ -1,0 +1,72 @@
+{
+ "num_envs": 14,
+ "envs_per_worker": 1,
+ "total_steps": 60000000,
+ "pretrained": null,
+ "seed": 0,
+ "env": {
+  "stage": "pick",
+  "hold_residual": 0.1,
+  "ball_cube": true,
+  "ball_radius": 0.0125,
+  "ball_mass": 0.005,
+  "ball_friction": 2.0,
+  "stick_friction": 2.0,
+  "pick_approach": 0.05,
+  "pick_place": true,
+  "steps_per_episode": 210,
+  "hold_joint_noise": 0.02,
+  "w_hold_squeeze": 0.5,
+  "w_hold_no_contact": 1.0,
+  "hold_force_min": 0.05,
+  "w_pick_squeeze": 1.0,
+  "w_pick_stick_lost": 1.0,
+  "w_pick_drop": 10.0,
+  "hold_grip": "hg_1_open74mm",
+  "hold_grip_closed": "hg_1",
+  "pick_stick_pitch": 20,
+  "pick_hand_flip": true
+ },
+ "ppo": {
+  "rollout_steps": 128,
+  "epochs": 3,
+  "minibatches": 4,
+  "gamma": 0.99,
+  "gae_lambda": 0.95,
+  "clip": 0.2,
+  "value_coef": 1.0,
+  "entropy_coef": 0.005,
+  "entropy_skip_dims": 6,
+  "max_grad_norm": 1.0,
+  "lr": 0.0001,
+  "desired_kl": 0.02,
+  "actor_freeze_iters": 20
+ },
+ "policy": {
+  "proprio_hidden": [
+   256
+  ],
+  "task_hidden": [
+   256
+  ],
+  "trunk_hidden": [
+   512,
+   256,
+   128
+  ],
+  "critic_hidden": [
+   512,
+   256,
+   128
+  ],
+  "init_log_std": -2.5
+ },
+ "eval": {
+  "every": 12,
+  "target_success": 0.9,
+  "patience": 3,
+  "plateau_patience": 60,
+  "min_delta": 0.02,
+  "rounds": 4
+ }
+}

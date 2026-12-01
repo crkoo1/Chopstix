@@ -9,7 +9,7 @@ target noise every 0.05 s. A run passes when, at the end of every still phase:
     - open: the tips are at least --min-open apart; closed again: within --back-tol of the closed gap
 and no stick ever moves more than 5 cm from where it started (dropped).
 
-    .venv/Scripts/python.exe -m chopstix.tools.cycle_test --open closed_v5_mj4_open57mm_makis
+    .venv/Scripts/python.exe -m chopstix.tools.cycle_test --open hg_1s125_open
 Results: runs/griplab/cycle_<open>.json ("pass" = share of runs that passed).
 """
 
@@ -21,8 +21,7 @@ from pathlib import Path
 import numpy as np
 
 from chopstix.sim import STICKS, load_grip
-from chopstix.tools.grip_lab import PALM_POS, TRAIN_SIM, _sim, tilt_deg
-from chopstix.tools.open_search import tip_gap
+from chopstix.tools.common import PALM_POS, TRAIN_SIM, make_sim as _sim, tilt_deg, tip_gap
 
 ROOT = Path(__file__).resolve().parents[2]
 GRIPS = ROOT / "chopstix" / "grips"

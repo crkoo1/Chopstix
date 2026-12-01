@@ -1,0 +1,89 @@
+{
+ "s4r_pick": {
+  "stage": "pick",
+  "best": 0.589,
+  "n_evals": 157,
+  "steps": 13504512,
+  "hours": 12.07,
+  "from": "s4u_pick",
+  "page_test": {
+   "s4r_pick": "19/32"
+  },
+  "outcomes": {
+   "s4r_pick": {
+    "success": 19,
+    "slipped": 1,
+    "knocked": 6,
+    "dropped": 2,
+    "not_placed": 4
+   }
+  },
+  "status": "plateau",
+  "done": "early stop: no eval improvement in 100 evals (best 0.589)"
+ },
+ "s4r_pick_2": {
+  "stage": "pick",
+  "best": 0.723,
+  "n_evals": 258,
+  "steps": 22192128,
+  "hours": 19.27,
+  "from": "s4r_pick",
+  "page_test": {
+   "s4r_pick": "24/32"
+  },
+  "outcomes": {
+   "s4r_pick": {
+    "success": 24,
+    "knocked": 2,
+    "never": 1,
+    "not_placed": 5
+   }
+  },
+  "status": "plateau",
+  "done": "early stop: no eval improvement in 100 evals (best 0.723)"
+ },
+ "s4r_pick_3": {
+  "stage": "pick",
+  "best": 0.679,
+  "n_evals": 102,
+  "steps": 8773632,
+  "hours": 7.53,
+  "from": "s4r_pick_2",
+  "page_test": {
+   "s4r_pick": "24/32"
+  },
+  "outcomes": {
+   "s4r_pick": {
+    "success": 24,
+    "slipped": 1,
+    "knocked": 5,
+    "dropped": 1,
+    "not_placed": 1
+   }
+  },
+  "status": "plateau",
+  "done": "early stop: no eval improvement in 100 evals (best 0.679)"
+ },
+ "s4r_pick_4": {
+  "stage": "pick",
+  "best": 0.643,
+  "n_evals": 72,
+  "steps": 6207488,
+  "hours": 5.36,
+  "from": "s4r_pick_2",
+  "page_test": {
+   "s4r_pick": "16/32"
+  },
+  "outcomes": {
+   "s4r_pick": {
+    "success": 16,
+    "slipped": 1,
+    "knocked": 5,
+    "dropped": 1,
+    "not_placed": 9
+   }
+  },
+  "status": "running",
+  "done": null
+ }
+}

@@ -241,7 +241,7 @@ def pair_rot(open_grip: str, closed_grip: str, level_open: bool) -> np.ndarray:
 
 def hold_check(grip: dict, rot, seed: int, secs: float = 3.0, jitter: float = 0.01, push: float = 0.03) -> dict:
     """Gravity on, palm still at rot; finger jitter every 0.05 s, stick pushes every 0.1 s. Stick drift in the palm frame."""
-    from chopstix.tools.grip_lab import PALM_POS, tilt_deg
+    from chopstix.tools.common import PALM_POS, tilt_deg
 
     sim = Sim(SimCfg.from_overrides(TRAIN_SIM))
     rng = np.random.default_rng(seed)
@@ -311,7 +311,7 @@ def cycle_job(job: dict) -> dict:
 
 def open_state(closed: str, open_targets, rot) -> dict:
     """Simulate closed -> open in the pick pose (no noise); the open grip file is that state (palm frame)."""
-    from chopstix.tools.grip_lab import PALM_POS
+    from chopstix.tools.common import PALM_POS
 
     sim = Sim(SimCfg.from_overrides(TRAIN_SIM))
     c = load_grip(closed)
@@ -444,7 +444,9 @@ def main(argv=None):
     args = p.parse_args(argv)
     if args.cmd in ("physics", "opening"):
         global PICK_ENV, FIXED_ROT
-        spec = json.loads((ROOT / "site/lineup.json").read_text(encoding="utf-8-sig"))["setups"]["s3_pick25"]["env"]
+        from chopstix.tools.common import PICK_TASK
+
+        spec = {**PICK_TASK, "hold_grip": "closed_v5_mj3_open68mm_g_makis240", "pick_stick_pitch": 15}
         PICK_ENV = {**{k: v for k, v in spec.items() if k != "hold_grip_closed"}, "pick_hand_flip": True, "pick_stick_pitch": args.pitch}
         if args.rot_pair:
             o, c = args.rot_pair.split(",")

@@ -1,0 +1,58 @@
+{
+ "s4u_hold": {
+  "stage": "hold",
+  "best": 1.0,
+  "n_evals": 3,
+  "steps": 129024,
+  "hours": 0.09,
+  "from": null,
+  "page_test": {
+   "s4u_hold": "32/32"
+  },
+  "outcomes": {
+   "s4u_hold": {
+    "success": 32
+   }
+  },
+  "status": "target",
+  "done": "early stop: eval success >= 0.95 on 3 consecutive evals"
+ },
+ "s4u_openclose": {
+  "stage": "openclose",
+  "best": 0.982,
+  "n_evals": 55,
+  "steps": 2365440,
+  "hours": 1.52,
+  "from": "s4u_hold",
+  "page_test": {
+   "s4u_openclose": "31/32"
+  },
+  "outcomes": {
+   "s4u_openclose": {
+    "success": 31,
+    "shifted": 1
+   }
+  },
+  "status": "target",
+  "done": "early stop: eval success >= 0.95 on 3 consecutive evals"
+ },
+ "s4u_pick": {
+  "stage": "pick",
+  "best": 0.982,
+  "n_evals": 150,
+  "steps": 6451200,
+  "hours": 5.79,
+  "from": "s4u_openclose",
+  "page_test": {
+   "s4u_pick": "30/32"
+  },
+  "outcomes": {
+   "s4u_pick": {
+    "success": 30,
+    "not_placed": 2
+   }
+  },
+  "status": "target",
+  "done": "early stop: eval success >= 0.95 on 3 consecutive evals"
+ }
+}

@@ -29,7 +29,7 @@ import numpy as np
 from chopstix.geometry import SR_JOINT_NAMES, mat_to_rotvec, rot_angle_deg
 from chopstix.sim import STICKS, Sim, SimCfg, load_grip
 from chopstix.tools.common import parse_overrides
-from chopstix.tools.hold_test import PALM_POS
+from chopstix.tools.common import PALM_POS
 
 GRIPS = Path(__file__).resolve().parents[1] / "grips"
 FINGERS = ("th", "ff", "mf", "rf", "lf")

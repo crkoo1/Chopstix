@@ -1,0 +1,57 @@
+{
+ "num_envs": 14,
+ "envs_per_worker": 1,
+ "total_steps": 60000000,
+ "pretrained": null,
+ "seed": 0,
+ "env": {
+  "stage": "hold",
+  "hold_grip": "closed_v5_mj3",
+  "hold_joint_noise": 0.02,
+  "hold_push": 0.1,
+  "hold_wobble": 5,
+  "hold_shake": 10
+ },
+ "ppo": {
+  "rollout_steps": 64,
+  "epochs": 5,
+  "minibatches": 4,
+  "gamma": 0.99,
+  "gae_lambda": 0.95,
+  "clip": 0.2,
+  "value_coef": 1.0,
+  "entropy_coef": 0.0,
+  "entropy_skip_dims": 0,
+  "max_grad_norm": 1.0,
+  "lr": 0.0003,
+  "desired_kl": 0.01,
+  "actor_freeze_iters": 0
+ },
+ "policy": {
+  "proprio_hidden": [
+   256
+  ],
+  "task_hidden": [
+   256
+  ],
+  "trunk_hidden": [
+   512,
+   256,
+   128
+  ],
+  "critic_hidden": [
+   512,
+   256,
+   128
+  ],
+  "init_log_std": -2.5
+ },
+ "eval": {
+  "every": 25,
+  "target_success": 0.9,
+  "patience": 3,
+  "plateau_patience": 30,
+  "min_delta": 0.02,
+  "rounds": 2
+ }
+}
