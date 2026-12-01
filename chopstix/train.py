@@ -352,6 +352,8 @@ def main() -> int:
     if interrupt.requested and global_step < config["total_steps"] and not early["stopped"]:
         print("interrupted; checkpoint saved, exiting for requeue", flush=True)
         return EXIT_INTERRUPTED
+    if not (run_dir / "actor_best.pt").exists():  # no eval ran (very short run): the next stage starts from the last actor
+        save_pretrained(model.actor, model.dims, str(run_dir / "actor_best.pt"))
     (run_dir / "DONE").write_text(f"early stop: {early['stopped']}\n" if early["stopped"] else "")
     return 0
 

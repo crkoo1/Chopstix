@@ -1,0 +1,76 @@
+{
+ "num_envs": 14,
+ "envs_per_worker": 1,
+ "total_steps": 30000000,
+ "pretrained": "s4u_hold/actor_best.pt",
+ "seed": 0,
+ "env": {
+  "stage": "hold",
+  "hold_grip": "hg_1s125_open",
+  "hold_grip_closed": "hg_1s125",
+  "hold_joint_noise": 0.02,
+  "hold_push": 0.02,
+  "hold_palm_rot": [
+   0.2593144549397521,
+   -0.48164073554803044,
+   -0.8371249699537409,
+   -0.18576818237652282,
+   0.8257148987872804,
+   -0.5326209612259306,
+   0.9477585113708146,
+   0.2936274983400967,
+   0.12464628491340703
+  ],
+  "hold_residual": 0.2,
+  "sim": {
+   "solref": [
+    0.0125,
+    1.0
+   ]
+  }
+ },
+ "ppo": {
+  "rollout_steps": 256,
+  "epochs": 2,
+  "minibatches": 4,
+  "gamma": 0.99,
+  "gae_lambda": 0.95,
+  "clip": 0.2,
+  "value_coef": 1.0,
+  "entropy_coef": 0.005,
+  "entropy_skip_dims": 6,
+  "max_grad_norm": 1.0,
+  "lr": 5e-05,
+  "desired_kl": 0.02,
+  "lr_min": 1e-05,
+  "lr_max": 0.0003,
+  "actor_freeze_iters": 20
+ },
+ "policy": {
+  "proprio_hidden": [
+   256
+  ],
+  "task_hidden": [
+   256
+  ],
+  "trunk_hidden": [
+   512,
+   256,
+   128
+  ],
+  "critic_hidden": [
+   512,
+   256,
+   128
+  ],
+  "init_log_std": -2.5
+ },
+ "eval": {
+  "every": 12,
+  "target_success": 0.95,
+  "patience": 3,
+  "plateau_patience": 60,
+  "min_delta": 0.02,
+  "rounds": 4
+ }
+}

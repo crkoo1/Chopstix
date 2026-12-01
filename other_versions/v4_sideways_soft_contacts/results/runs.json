@@ -1,0 +1,62 @@
+{
+ "s4_level": {
+  "stage": "pick",
+  "best": 0.196,
+  "n_evals": 10,
+  "steps": 455168,
+  "hours": 0.32,
+  "from": null,
+  "page_test": {
+   "s4_level": "10/32"
+  },
+  "outcomes": {
+   "s4_level": {
+    "success": 10,
+    "knocked": 3,
+    "never": 2,
+    "dropped": 16,
+    "not_placed": 1
+   }
+  },
+  "status": "stopped",
+  "done": null
+ },
+ "s4l_hold": {
+  "stage": "hold",
+  "best": 0.804,
+  "n_evals": 35,
+  "steps": 1530368,
+  "hours": 1.0,
+  "from": null,
+  "page_test": {
+   "s4l_hold": "26/32"
+  },
+  "outcomes": {
+   "s4l_hold": {
+    "success": 26,
+    "shifted": 6
+   }
+  },
+  "status": "stopped",
+  "done": null
+ },
+ "s4t_hold": {
+  "stage": "hold",
+  "best": 0.804,
+  "n_evals": 8,
+  "steps": 358400,
+  "hours": 0.46,
+  "from": null,
+  "page_test": {
+   "s4t_hold": "26/32"
+  },
+  "outcomes": {
+   "s4t_hold": {
+    "success": 26,
+    "shifted": 6
+   }
+  },
+  "status": "stopped",
+  "done": null
+ }
+}

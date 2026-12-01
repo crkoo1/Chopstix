@@ -1,0 +1,127 @@
+{
+ "s1_hold": {
+  "stage": "hold",
+  "best": 0.964,
+  "n_evals": 3,
+  "steps": 64512,
+  "hours": 0.07,
+  "from": null,
+  "page_test": {
+   "s1_hold": "28/32"
+  },
+  "outcomes": {
+   "s1_hold": {
+    "success": 28,
+    "shifted": 4
+   }
+  },
+  "status": "target",
+  "done": "early stop: eval success >= 0.9 on 3 consecutive evals"
+ },
+ "s2_openclose": {
+  "stage": "openclose",
+  "best": 0.857,
+  "n_evals": 100,
+  "steps": 2261504,
+  "hours": 2.29,
+  "from": "s1_hold",
+  "page_test": {
+   "s2_openclose": "20/32"
+  },
+  "outcomes": {
+   "s2_openclose": {
+    "success": 20,
+    "shifted": 11,
+    "slipped": 1
+   }
+  },
+  "status": "stopped",
+  "done": null
+ },
+ "s2_openclose_v2": {
+  "stage": "openclose",
+  "best": 0.857,
+  "n_evals": 33,
+  "steps": 709632,
+  "hours": 0.69,
+  "from": "s2_openclose",
+  "page_test": {
+   "s2_openclose": "21/32",
+   "pick_oc": "14/32"
+  },
+  "outcomes": {
+   "s2_openclose": {
+    "success": 21,
+    "shifted": 10,
+    "slipped": 1
+   },
+   "pick_oc": {
+    "success": 14,
+    "knocked": 5,
+    "never": 4,
+    "dropped": 1,
+    "not_placed": 8
+   }
+  },
+  "status": "plateau",
+  "done": "early stop: no eval improvement in 30 evals (best 0.857)"
+ },
+ "s1_hold95": {
+  "stage": "hold",
+  "best": 0.964,
+  "n_evals": 50,
+  "steps": 1073408,
+  "hours": 1.07,
+  "from": "s1_hold",
+  "page_test": {
+   "s1_hold": "27/32"
+  },
+  "outcomes": {
+   "s1_hold": {
+    "success": 27,
+    "shifted": 5
+   }
+  },
+  "status": "plateau",
+  "done": "early stop: no eval improvement in 30 evals (best 0.964)"
+ },
+ "s2_openclose_b": {
+  "stage": "openclose",
+  "best": 0.571,
+  "n_evals": 31,
+  "steps": 666624,
+  "hours": 0.65,
+  "from": "s1_hold95",
+  "page_test": {
+   "s2_openclose": "11/32"
+  },
+  "outcomes": {
+   "s2_openclose": {
+    "success": 11,
+    "shifted": 14,
+    "slipped": 7
+   }
+  },
+  "status": "plateau",
+  "done": "early stop: no eval improvement in 30 evals (best 0.571)"
+ },
+ "s3_pick": {
+  "stage": "pick",
+  "best": 0.964,
+  "n_evals": 64,
+  "steps": 1376256,
+  "hours": 1.65,
+  "from": "s2_openclose_v2",
+  "page_test": {
+   "pick_oc": "31/32"
+  },
+  "outcomes": {
+   "pick_oc": {
+    "success": 31,
+    "not_placed": 1
+   }
+  },
+  "status": "target",
+  "done": "early stop: eval success >= 0.9 on 3 consecutive evals"
+ }
+}
