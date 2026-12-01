@@ -5,7 +5,8 @@ Every version we trained before and after the best one, in order. Each folder ha
 - `recipe.json` to train it again with `python -m chopstix.tools.chain`
 - `configs/` with the exact settings of every run
 - `models/` with the best policies, where they're worth keeping
-- `results/` with training curves and `runs.json` (all the numbers)
+- `logs/` with the score of every training check, one CSV per run (the graphs use these)
+- `results/` with training graphs and `runs.json` (all the numbers)
 - a README that ends with what we changed next and why
 
 | Version | Hand and grip | Best pick (test episodes) | Why we moved on |

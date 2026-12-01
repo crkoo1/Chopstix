@@ -67,9 +67,9 @@
  "s4r_pick_4": {
   "stage": "pick",
   "best": 0.643,
-  "n_evals": 72,
-  "steps": 6207488,
-  "hours": 5.36,
+  "n_evals": 78,
+  "steps": 6773760,
+  "hours": 5.86,
   "from": "s4r_pick_2",
   "page_test": {
    "s4r_pick": "16/32"
@@ -83,7 +83,7 @@
     "not_placed": 9
    }
   },
-  "status": "running",
-  "done": null
+  "status": "crashed",
+  "done": "crashed: a connection to a training process closed (BrokenPipeError, then EOFError); cause unknown"
  }
 }

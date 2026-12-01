@@ -51,7 +51,9 @@ Pushes and random physics barely matter. Moving the cube's start is what breaks 
 | `s4r_pick` | best pick | 59% | about 46% | 19/32 | 12 h |
 | **`s4r_pick_2`** | `s4r_pick` | **72%** | about 57% | **24/32** | 19 h |
 | `s4r_pick_3` | `s4r_pick_2` | 68% | about 46% | 24/32 | 7.5 h |
-| `s4r_pick_4` | `s4r_pick_2` | 64% | about 47% | 16/32 | still running when we wrote this |
+| `s4r_pick_4` | `s4r_pick_2` | 64% | about 41% | 16/32 | 5.9 h (crashed) |
+
+"Last checks" is the average of the last 10 checks. `s4r_pick_4` didn't finish. It crashed at 6.77M steps when a connection to a training process closed. We don't know why yet.
 
 The test episodes use one fixed set of disturbances (physics seed 0). The grip alone gets 11/32 on it.
 
@@ -60,7 +62,7 @@ Curves: [pick](results/curves_pick.svg)
 ## What we learned
 
 - **It got better, but not to 90%.** The best robust policy went from 17–19/32 to 24/32 on the hard test. And it rarely knocks the cube away now: 2 knocked off instead of 12 for the grip alone. Most of its failures are cubes put down short of the target.
-- **Every run follows the same pattern.** It starts near its best, drops (as low as 16–30%), partly recovers, and levels off around 45–60%. Retrying from the best never broke through 72%.
+- **The runs follow a similar pattern.** Each run drops (to 16–22% in the first three, and 37% in `s4r_pick_4`), then partly recovers. The last checks averaged 41–57%. Retrying from the best never broke through 72%.
 - **Turning off the entropy bonus didn't stop the drift.** The learning rate still climbs to its cap, and the disturbances make every update noisy.
 
 ## What we'd change next and why

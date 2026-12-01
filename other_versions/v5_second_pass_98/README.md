@@ -25,6 +25,8 @@ The best version trained again, more carefully, to push every stage to 98%.
 | 2. Open/close | **`s4v_openclose_3`** | `s4v_hold_2` | **99%** | **31/32** | Passed the 98% gate |
 | 3. Pick | `s4v_pick` | best pick | 95% | **32/32** | Stopped by hand. It drifted from 95% to 70–77% |
 
+"Best check" is the highest score. In two open/close runs, the saved model came from a slightly lower check: 94% for `s4v_openclose_2` and 98% for `s4v_openclose_3`. Training only saves a new model if it beats the last saved one by at least 2 points.
+
 Curves: [hold](results/curves_hold.svg), [open/close](results/curves_openclose.svg), [pick](results/curves_pick.svg)
 
 ## What we learned
