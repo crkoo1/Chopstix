@@ -1,1 +1,55 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 300" width="620" height="300" font-family="Arial, sans-serif" font-size="11" fill="#4a4e47"><rect width="620" height="300" fill="#ffffff"/><line x1="50" x2="470" y1="260.0" y2="260.0" stroke="#e2e4df"/><text x="42" y="264.0" text-anchor="end">0%</text><line x1="50" x2="470" y1="200.0" y2="200.0" stroke="#e2e4df"/><text x="42" y="204.0" text-anchor="end">25%</text><line x1="50" x2="470" y1="140.0" y2="140.0" stroke="#e2e4df"/><text x="42" y="144.0" text-anchor="end">50%</text><line x1="50" x2="470" y1="80.0" y2="80.0" stroke="#e2e4df"/><text x="42" y="84.0" text-anchor="end">75%</text><line x1="50" x2="470" y1="20.0" y2="20.0" stroke="#e2e4df"/><text x="42" y="24.0" text-anchor="end">100%</text><text x="50.0" y="282" text-anchor="middle">0.0M</text><text x="155.0" y="282" text-anchor="middle">0.4M</text><text x="260.0" y="282" text-anchor="middle">0.7M</text><text x="365.0" y="282" text-anchor="middle">1.1M</text><text x="470.0" y="282" text-anchor="middle">1.5M</text><text x="260.0" y="298" text-anchor="middle">env steps</text><line x1="50" x2="470" y1="24.8" y2="24.8" stroke="#1b1d1a" stroke-dasharray="4 4"/><text x="476" y="28.8">gate 98%</text><path d="M74.7,33.0 L99.4,54.3 L124.1,84.3 L148.8,60.8 L173.5,65.1 L198.2,73.5 L222.9,60.8 L247.6,73.5 L272.4,50.0 L297.1,63.0 L321.8,84.3 L346.5,90.8 L371.2,77.8 L395.9,88.6 L420.6,75.7 L445.3,80.0 L470.0,90.8" fill="none" stroke="#2a78d6" stroke-width="2.2" opacity="1"/><rect x="476" y="44" width="10" height="10" fill="#2a78d6"/><text x="490" y="53">s4v_pick (best)</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 402" width="800" height="402" role="img" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+<title>Pick and place: success on training checks (s4v_pick)</title>
+<rect x="0.5" y="0.5" width="799" height="401" rx="8" fill="#ffffff" stroke="#e6e6e6"/>
+<text x="20.0" y="34.0" font-size="17" fill="#191919" text-anchor="start" font-weight="600">Pick and place: success on training checks</text>
+<circle cx="25" cy="58" r="4" fill="#84b9f3"/>
+<text x="36.0" y="62.0" font-size="12" fill="#666666" text-anchor="start" >One check</text>
+<line x1="120" x2="142" y1="58" y2="58" stroke="#257de0" stroke-width="2" stroke-linecap="round"/>
+<text x="150.0" y="62.0" font-size="12" fill="#666666" text-anchor="start" >Average of the last 5 checks</text>
+<circle cx="331" cy="58" r="5" fill="#0e3d7e"/>
+<text x="342.0" y="62.0" font-size="12" fill="#666666" text-anchor="start" >Check the saved model came from</text>
+<line x1="552" x2="574" y1="58" y2="58" stroke="#666666" stroke-dasharray="5 4"/>
+<text x="582.0" y="62.0" font-size="12" fill="#666666" text-anchor="start" >98% gate to pass the stage</text>
+<text x="20.0" y="98.0" font-size="13" fill="#191919"><tspan font-weight="600">s4v_pick</tspan><tspan dx="8" font-size="12" fill="#666666">17 checks, 112 episodes each</tspan></text>
+<line x1="62.0" x2="766.0" y1="354.0" y2="354.0" stroke="#b5b5b5"/>
+<text x="54.0" y="358.0" font-size="12" fill="#666666" text-anchor="end" >0%</text>
+<line x1="62.0" x2="766.0" y1="299.0" y2="299.0" stroke="#e6e6e6"/>
+<text x="54.0" y="303.0" font-size="12" fill="#666666" text-anchor="end" >25%</text>
+<line x1="62.0" x2="766.0" y1="244.0" y2="244.0" stroke="#e6e6e6"/>
+<text x="54.0" y="248.0" font-size="12" fill="#666666" text-anchor="end" >50%</text>
+<line x1="62.0" x2="766.0" y1="189.0" y2="189.0" stroke="#e6e6e6"/>
+<text x="54.0" y="193.0" font-size="12" fill="#666666" text-anchor="end" >75%</text>
+<line x1="62.0" x2="766.0" y1="134.0" y2="134.0" stroke="#e6e6e6"/>
+<text x="54.0" y="138.0" font-size="12" fill="#666666" text-anchor="end" >100%</text>
+<text x="62.0" y="372.0" font-size="12" fill="#666666" text-anchor="middle" >0</text>
+<text x="150.0" y="372.0" font-size="12" fill="#666666" text-anchor="middle" >0.2M</text>
+<text x="238.0" y="372.0" font-size="12" fill="#666666" text-anchor="middle" >0.4M</text>
+<text x="326.0" y="372.0" font-size="12" fill="#666666" text-anchor="middle" >0.6M</text>
+<text x="414.0" y="372.0" font-size="12" fill="#666666" text-anchor="middle" >0.8M</text>
+<text x="502.0" y="372.0" font-size="12" fill="#666666" text-anchor="middle" >1M</text>
+<text x="590.0" y="372.0" font-size="12" fill="#666666" text-anchor="middle" >1.2M</text>
+<text x="678.0" y="372.0" font-size="12" fill="#666666" text-anchor="middle" >1.4M</text>
+<text x="766.0" y="372.0" font-size="12" fill="#666666" text-anchor="middle" >1.6M</text>
+<text x="414.0" y="391.0" font-size="12" fill="#666666" text-anchor="middle" >Training steps</text>
+<line x1="62.0" x2="766.0" y1="138.4" y2="138.4" stroke="#666666" stroke-dasharray="5 4"/>
+<circle cx="99.8" cy="145.8" r="2.2" fill="#84b9f3"/>
+<circle cx="137.7" cy="165.4" r="2.2" fill="#84b9f3"/>
+<circle cx="175.5" cy="192.9" r="2.2" fill="#84b9f3"/>
+<circle cx="213.4" cy="171.3" r="2.2" fill="#84b9f3"/>
+<circle cx="251.2" cy="175.2" r="2.2" fill="#84b9f3"/>
+<circle cx="289.1" cy="183.1" r="2.2" fill="#84b9f3"/>
+<circle cx="326.9" cy="171.3" r="2.2" fill="#84b9f3"/>
+<circle cx="364.8" cy="183.1" r="2.2" fill="#84b9f3"/>
+<circle cx="402.6" cy="161.5" r="2.2" fill="#84b9f3"/>
+<circle cx="440.5" cy="173.3" r="2.2" fill="#84b9f3"/>
+<circle cx="478.3" cy="192.9" r="2.2" fill="#84b9f3"/>
+<circle cx="516.2" cy="198.8" r="2.2" fill="#84b9f3"/>
+<circle cx="554.0" cy="187.0" r="2.2" fill="#84b9f3"/>
+<circle cx="591.9" cy="196.9" r="2.2" fill="#84b9f3"/>
+<circle cx="629.7" cy="185.1" r="2.2" fill="#84b9f3"/>
+<circle cx="667.6" cy="189.0" r="2.2" fill="#84b9f3"/>
+<circle cx="705.4" cy="198.8" r="2.2" fill="#84b9f3"/>
+<polyline points="251.2,170.1 289.1,177.6 326.9,178.8 364.8,176.8 402.6,174.9 440.5,174.5 478.3,176.4 516.2,181.9 554.0,182.7 591.9,189.8 629.7,192.1 667.6,191.4 705.4,191.4" fill="none" stroke="#257de0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="99.8" cy="145.8" r="5" fill="#0e3d7e" stroke="#ffffff" stroke-width="2"/>
+<text x="99.8" y="133.8" font-size="13" fill="#191919" text-anchor="middle" font-weight="600" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">95%</text>
+</svg>

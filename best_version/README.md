@@ -1,6 +1,6 @@
 # Best version: human-style grip, sticks closing sideways
 
-This is the version that works best. The hand holds the sticks like a person does. Then it learns three skills in a row and passes each one at 98% or better.
+This is the version that works best. The hand holds the sticks like a person does. Then it learns three skills in a row. Its highest check was 98% or better on each one.
 
 ![Pick and place](results/pick.gif)
 
@@ -43,7 +43,7 @@ Each stage starts from the best policy of the stage before it. Stage 1 starts fr
 
 ## Results
 
-| Stage | Run | Best check | Test episodes | Training | How it ended |
+| Stage | Run | Highest check | Test episodes | Training | How it ended |
 |---|---|---|---|---|---|
 | 1. Hold | `s4u_hold` | 100% (56 episodes) | 32/32 | 0.1M steps, 5 min | Hit 95% on 3 checks in a row |
 | 2. Open/close | `s4u_openclose` | 98% | 31/32 | 2.4M steps, 1.5 h | Hit 95% on 3 checks in a row |
@@ -51,7 +51,16 @@ Each stage starts from the best policy of the stage before it. Stage 1 starts fr
 
 Both failed test episodes put the cube down short of the target. It never dropped the cube or lost a stick.
 
-Training checks (success while training, 56 episodes each):
+### Training graphs
+
+During training, we stop every 12 updates and test the policy on 56 episodes. That's one check.
+
+- **Light dot:** the score from one check. It moves around a lot, so don't read too much into one dot.
+- **Line:** the average of the last 5 checks. This shows the trend. Hold only had 3 checks, so it has no line.
+- **Dark dot:** the check the saved model came from.
+- **Dashed line:** the 90% score a stage needs before we move on to the next one.
+
+The open/close table says 98%, but its dark dot says 96%. Here's why: training only saves a new model if it beats the last saved one by at least 2 points. The 98% check was 1.8 points higher, so it wasn't saved. The 31/32 test score is from the saved model.
 
 ![hold](results/curves_hold.svg)
 ![open and close](results/curves_openclose.svg)
@@ -94,8 +103,9 @@ All of this is in [recipe.json](recipe.json). The exact settings of each run are
 ```
 recipe.json          the three stages and every setting (re-run with chopstix.tools.chain)
 configs/             the exact config of each training run
-models/              hold.pt, openclose.pt, pick.pt (best policy of each stage)
-results/             training curves, runs.json (all numbers), pick.gif, all_stages.mp4
+logs/                the score of every training check, one CSV per run (the graphs use these)
+models/              hold.pt, openclose.pt, pick.pt (saved policy of each stage)
+results/             training graphs, runs.json (all numbers), pick.gif, all_stages.mp4
 ```
 
 ## Run it
@@ -104,5 +114,6 @@ results/             training curves, runs.json (all numbers), pick.gif, all_sta
 python -m chopstix.tools.evaluate best_version/recipe.json --stage pick --actor best_version/models/pick.pt
 python -m chopstix.tools.video best_version/recipe.json --stages hold openclose pick \
     --actors best_version/models/hold.pt best_version/models/openclose.pt best_version/models/pick.pt --mp4 out.mp4
+python -m chopstix.tools.graphs best_version                 # redraw the training graphs
 python -m chopstix.tools.chain best_version/recipe.json      # train it again from scratch
 ```
