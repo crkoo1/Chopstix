@@ -1,7 +1,9 @@
 # Chopstix
 
 A simulated robot hand that uses chopsticks to pick up a small cube and put it down somewhere else. It runs in MuJoCo, a physics simulator. The fingers learn with PPO, a type of reinforcement learning (RL). The best version worked in 30 of 32 test episodes.
+
 ![The hand picks up a 25 mm cube and puts it down 10 cm away](best_version/results/pick.gif)
+
 For the full results, see [findings.md](findings.md).
 
 **Team Contributions**
